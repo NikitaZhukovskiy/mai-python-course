@@ -27,11 +27,11 @@ class SubmissionService:
         value = parse_submission(raw)
         digest = submission_hash(value)
         previous = self.repository.get(value.submission_id)
-        if previous is not None:
-            if submission_hash(previous) != digest:
-                raise SubmissionError(
-                    "conflict", "submission_id", "Для новой версии требуется новый ID"
-                )
+        if previous is None:
+            self.repository.add(value)
+            return Acceptance("accepted", value, digest)
+        if submission_hash(previous) == digest:
             return Acceptance("duplicate", previous, digest)
-        self.repository.add(value)
-        return Acceptance("accepted", value, digest)
+        raise SubmissionError(
+            "conflict", "submission_id", "Для новой версии требуется новый ID"
+        )
