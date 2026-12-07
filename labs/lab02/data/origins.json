@@ -1,0 +1,285 @@
+{
+  "families": {
+    "validation": [
+      "accumulate",
+      "while",
+      "list",
+      "absolute",
+      "early"
+    ],
+    "test": [
+      "guard",
+      "short-a",
+      "short-b",
+      "single-a",
+      "single-b",
+      "generator"
+    ]
+  },
+  "documents": {
+    "accumulate-base": {
+      "family_id": "accumulate",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "accumulate-copy": {
+      "family_id": "accumulate",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "accumulate-base"
+    },
+    "accumulate-layout": {
+      "family_id": "accumulate",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "accumulate-base"
+    },
+    "accumulate-rename": {
+      "family_id": "accumulate",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "accumulate-base"
+    },
+    "while-base": {
+      "family_id": "while",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "while-copy": {
+      "family_id": "while",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "while-base"
+    },
+    "while-layout": {
+      "family_id": "while",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "while-base"
+    },
+    "while-rename": {
+      "family_id": "while",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "while-base"
+    },
+    "list-base": {
+      "family_id": "list",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "list-copy": {
+      "family_id": "list",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "list-base"
+    },
+    "list-layout": {
+      "family_id": "list",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "list-base"
+    },
+    "list-rename": {
+      "family_id": "list",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "list-base"
+    },
+    "absolute-base": {
+      "family_id": "absolute",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "absolute-copy": {
+      "family_id": "absolute",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "absolute-base"
+    },
+    "absolute-layout": {
+      "family_id": "absolute",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "absolute-base"
+    },
+    "absolute-rename": {
+      "family_id": "absolute",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "absolute-base"
+    },
+    "early-base": {
+      "family_id": "early",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "early-copy": {
+      "family_id": "early",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "early-base"
+    },
+    "early-layout": {
+      "family_id": "early",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "early-base"
+    },
+    "early-rename": {
+      "family_id": "early",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "early-base"
+    },
+    "guard-base": {
+      "family_id": "guard",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "guard-copy": {
+      "family_id": "guard",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "guard-base"
+    },
+    "guard-layout": {
+      "family_id": "guard",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "guard-base"
+    },
+    "guard-rename": {
+      "family_id": "guard",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "guard-base"
+    },
+    "short-a-base": {
+      "family_id": "short-a",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "short-a-copy": {
+      "family_id": "short-a",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "short-a-base"
+    },
+    "short-a-layout": {
+      "family_id": "short-a",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "short-a-base"
+    },
+    "short-a-rename": {
+      "family_id": "short-a",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "short-a-base"
+    },
+    "short-b-base": {
+      "family_id": "short-b",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "short-b-copy": {
+      "family_id": "short-b",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "short-b-base"
+    },
+    "short-b-layout": {
+      "family_id": "short-b",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "short-b-base"
+    },
+    "short-b-rename": {
+      "family_id": "short-b",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "short-b-base"
+    },
+    "single-a-base": {
+      "family_id": "single-a",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "single-a-copy": {
+      "family_id": "single-a",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "single-a-base"
+    },
+    "single-a-layout": {
+      "family_id": "single-a",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "single-a-base"
+    },
+    "single-a-rename": {
+      "family_id": "single-a",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "single-a-base"
+    },
+    "single-b-base": {
+      "family_id": "single-b",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "single-b-copy": {
+      "family_id": "single-b",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "single-b-base"
+    },
+    "single-b-layout": {
+      "family_id": "single-b",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "single-b-base"
+    },
+    "single-b-rename": {
+      "family_id": "single-b",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "single-b-base"
+    },
+    "generator-base": {
+      "family_id": "generator",
+      "assignment_id": "squares",
+      "variant": "base",
+      "parent_id": null
+    },
+    "generator-copy": {
+      "family_id": "generator",
+      "assignment_id": "squares",
+      "variant": "copy",
+      "parent_id": "generator-base"
+    },
+    "generator-layout": {
+      "family_id": "generator",
+      "assignment_id": "squares",
+      "variant": "layout",
+      "parent_id": "generator-base"
+    },
+    "generator-rename": {
+      "family_id": "generator",
+      "assignment_id": "squares",
+      "variant": "rename",
+      "parent_id": "generator-base"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "school-analysis"
+version = "0.2.0"
+requires-python = ">=3.12"
+description = "Сходство учебных сдач по токенам и структуре Python-кода"
+dependencies = ["school-lab>=0.1,<0.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+school-analysis = "school_analysis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
