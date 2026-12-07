@@ -3,6 +3,7 @@ from typing import Literal
 
 from .errors import SubmissionError
 from .hashing import submission_hash
+from .models import Submission
 from .parsing import parse_submission
 from .repositories import SubmissionRepository
 
@@ -10,8 +11,12 @@ from .repositories import SubmissionRepository
 @dataclass(frozen=True, slots=True)
 class Acceptance:
     status: Literal["accepted", "duplicate"]
-    submission_id: str
+    submission: Submission
     content_hash: str
+
+    @property
+    def submission_id(self) -> str:
+        return self.submission.submission_id
 
 
 class SubmissionService:
@@ -27,6 +32,6 @@ class SubmissionService:
                 raise SubmissionError(
                     "conflict", "submission_id", "Для новой версии требуется новый ID"
                 )
-            return Acceptance("duplicate", value.submission_id, digest)
+            return Acceptance("duplicate", previous, digest)
         self.repository.add(value)
-        return Acceptance("accepted", value.submission_id, digest)
+        return Acceptance("accepted", value, digest)

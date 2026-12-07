@@ -5,7 +5,6 @@ from datetime import datetime
 from .errors import SubmissionError
 from .models import AIDeclaration, Submission
 
-
 SUBMISSION_FIELDS = frozenset(
     {
         "schema_version",
@@ -36,12 +35,12 @@ def require_fields(
     missing = expected - raw.keys()
     extra = raw.keys() - expected
     if missing:
-        name = sorted(missing)[0]
+        name = min(missing)
         raise SubmissionError(
             "schema_error", prefix + name, "Обязательное поле отсутствует"
         )
     if extra:
-        name = sorted(extra)[0]
+        name = min(extra)
         raise SubmissionError(
             "schema_error", prefix + name, "Неизвестное поле не допускается"
         )

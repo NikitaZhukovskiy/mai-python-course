@@ -58,6 +58,7 @@ def test_snapshot_and_identity(raw, service):
     assert asdict(original) == raw == before
     assert first.status == "accepted"
     duplicate = service.accept(dict(reversed(list(raw.items()))))
+    assert duplicate.submission is first.submission is original
     assert (
         duplicate.status == "duplicate" and duplicate.content_hash == first.content_hash
     )

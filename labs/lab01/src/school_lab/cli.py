@@ -24,7 +24,7 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 2
-    print(json.dumps(summary.to_dict(), ensure_ascii=False))
+    print(json.dumps(summary.to_dict()))
     return int(bool(summary.errors))
 
 
