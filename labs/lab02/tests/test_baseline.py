@@ -34,6 +34,13 @@ def test_empty_invalid():
     assert "SyntaxError" in compare(empty, doc("bad", "def f(:"))["reason"]["bad"]
 
 
+def test_template_uses_physical_python_lines():
+    source = "x = 'a\u2028b'\nfrom typing import Iterable\ny = 2"
+    pair = compare(doc("a", source), doc("b", source))
+    assert pair["template_lines"]["left"] == ((2, 2),)
+    assert {e["left_lines"] for e in pair["evidence"]} == {(1, 1), (3, 3)}
+
+
 def test_ranking_and_versions():
     docs = [
         doc("a", "x=1"),

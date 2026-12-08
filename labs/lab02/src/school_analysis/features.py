@@ -3,10 +3,11 @@ import io
 import json
 import tokenize
 from collections import deque
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from types import MappingProxyType
 
-from school_lab.analyzers import template_ranges
 from school_lab.hashing import stable_hash
 
 type Span = tuple[int, int]
@@ -47,7 +48,7 @@ class Config:
 
 @dataclass(frozen=True)
 class Features:
-    locations: Locations
+    locations: Mapping[str, Span]
     excluded: tuple[Span, ...]
     reason: str | None = None
 
@@ -85,12 +86,24 @@ def token_features(code: str, excluded: set[int], n: int) -> Locations:
     return found
 
 
+def physical_lines(code: str) -> list[str]:
+    # Universal-newline reading matches Python's line numbering, including CRLF.
+    return [line.removesuffix("\n") for line in io.StringIO(code, newline=None)]
+
+
 def extract(code: str, templates: tuple[str, ...], method: str, n: int) -> Features:
     # Normalize physical newlines for tokenize and AST while retaining line numbers.
     code = code.replace("\r\n", "\n").replace("\r", "\n")
-    ranges = tuple(
-        sorted({span for block in templates for span in template_ranges(code, block)})
-    )
+    lines = physical_lines(code)
+    matches = set()
+    for template in templates:
+        block = physical_lines(template)
+        width = len(block)
+        if width:
+            for start in range(len(lines) - width + 1):
+                if lines[start : start + width] == block:
+                    matches.add((start + 1, start + width))
+    ranges = tuple(sorted(matches))
     excluded = {i for start, end in ranges for i in range(start, end + 1)}
     try:
         tree = ast.parse(code)
@@ -102,6 +115,6 @@ def extract(code: str, templates: tuple[str, ...], method: str, n: int) -> Featu
             locations = ast_features(tree, excluded)
         else:
             raise ValueError("Неизвестный метод")
-        return Features(locations, ranges)
+        return Features(MappingProxyType(locations), ranges)
     except (SyntaxError, tokenize.TokenError, ValueError, RecursionError) as exc:
-        return Features({}, ranges, f"{type(exc).__name__}: {exc}")
+        return Features(MappingProxyType({}), ranges, f"{type(exc).__name__}: {exc}")

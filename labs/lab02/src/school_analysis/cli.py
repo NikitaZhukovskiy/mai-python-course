@@ -20,11 +20,16 @@ def main(argv: list[str] | None = None) -> int:
         else:
             sub.add_argument("-k", type=int, default=3)
         sub.add_argument("--method", choices=("token", "ast"), default="token")
+        sub.add_argument(
+            "--threshold", type=float, help="Порог для ручной проверки (0–1)"
+        )
         sub.add_argument("--config", type=Path, default=Path("config.json"))
         sub.add_argument("--corpus", type=Path, default=Path("data/submissions.jsonl"))
     args = parser.parse_args(argv)
     try:
         config = Config.load(args.config)
+        if args.threshold is not None and not 0 <= args.threshold <= 1:
+            raise ValueError("Порог должен быть числом от 0 до 1")
         index, errors = build_index(args.corpus, config, args.method)
         if args.left not in index or (
             args.command == "compare" and args.right not in index
@@ -36,6 +41,12 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "compare"
             else top_k(left, index, args.k)
         )
+        for row in result if isinstance(result, list) else [result]:
+            row["review_required"] = (
+                row["score"] >= args.threshold
+                if row["score"] is not None and args.threshold is not None
+                else None
+            )
         print(
             json.dumps(
                 {
@@ -43,6 +54,8 @@ def main(argv: list[str] | None = None) -> int:
                     "config_version": config.version,
                     "config_hash": config.digest,
                     "method": args.method,
+                    "threshold": args.threshold,
+                    "query_error": left.features.reason,
                     "result": result,
                     "input_errors": errors,
                 },

@@ -1,0 +1,56 @@
+{
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "seed": 2718,
+  "config_hash": "17181591cf1dd1d4ed2e750882f85d24b1c6af67c7c54210801c6de4b3585d96",
+  "method": "token",
+  "cache": false,
+  "runs": [
+    {
+      "records": 100,
+      "wall_seconds": [
+        0.0216273000005458,
+        0.01297079999858397,
+        0.013213700000051176
+      ],
+      "python_peak_bytes": [
+        267330,
+        264952,
+        265079
+      ],
+      "median_seconds": 0.013213700000051176,
+      "median_peak_bytes": 265079
+    },
+    {
+      "records": 1000,
+      "wall_seconds": [
+        0.13169489999927464,
+        0.1412190000010014,
+        0.1279065000016999
+      ],
+      "python_peak_bytes": [
+        2084673,
+        2100531,
+        2085701
+      ],
+      "median_seconds": 0.13169489999927464,
+      "median_peak_bytes": 2085701
+    },
+    {
+      "records": 5000,
+      "wall_seconds": [
+        0.696138900002552,
+        0.6612375999975484,
+        0.6917749999993248
+      ],
+      "python_peak_bytes": [
+        9520319,
+        9514024,
+        9521793
+      ],
+      "median_seconds": 0.6917749999993248,
+      "median_peak_bytes": 9520319
+    }
+  ],
+  "profile_1000": "         359022 function calls (346022 primitive calls) in 0.274 seconds\n\n   Ordered by: cumulative time\n   List reduced from 80 to 16 due to restriction <16>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.280    0.280 benchmark.py:51(build)\n        1    0.001    0.001    0.280    0.280 comparison.py:49(build_index)\n     1001    0.005    0.000    0.279    0.000 comparison.py:24(documents)\n     1000    0.007    0.000    0.154    0.000 features.py:94(extract)\n     1000    0.031    0.000    0.120    0.000 features.py:67(token_features)\n     9000    0.012    0.000    0.060    0.000 __init__.py:183(dumps)\n     9000    0.011    0.000    0.045    0.000 encoder.py:183(encode)\n     1000    0.009    0.000    0.043    0.000 parsing.py:94(parse_submission)\n     1000    0.001    0.000    0.043    0.000 hashing.py:22(submission_hash)\n     9000    0.029    0.000    0.029    0.000 encoder.py:205(iterencode)\n    16000    0.015    0.000    0.027    0.000 tokenize.py:575(_generate_tokens_from_c_tokenizer)\n     1001    0.002    0.000    0.026    0.000 sources.py:69(records)\n     1000    0.001    0.000    0.022    0.000 dataclasses.py:1338(asdict)\n     1000    0.001    0.000    0.021    0.000 sources.py:24(parse_line)\n14000/1000    0.011    0.000    0.020    0.000 dataclasses.py:1362(_asdict_inner)\n     1000    0.002    0.000    0.020    0.000 hashing.py:18(stable_hash)\n\n\n"
+}

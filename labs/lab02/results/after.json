@@ -1,0 +1,56 @@
+{
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "seed": 2718,
+  "config_hash": "17181591cf1dd1d4ed2e750882f85d24b1c6af67c7c54210801c6de4b3585d96",
+  "method": "token",
+  "cache": true,
+  "runs": [
+    {
+      "records": 100,
+      "wall_seconds": [
+        0.014099600000918144,
+        0.006234799999219831,
+        0.006178200001158984
+      ],
+      "python_peak_bytes": [
+        128325,
+        122978,
+        122449
+      ],
+      "median_seconds": 0.006234799999219831,
+      "median_peak_bytes": 122978
+    },
+    {
+      "records": 1000,
+      "wall_seconds": [
+        0.050196099997265264,
+        0.043866199997864896,
+        0.046460000001388835
+      ],
+      "python_peak_bytes": [
+        659556,
+        652254,
+        650844
+      ],
+      "median_seconds": 0.046460000001388835,
+      "median_peak_bytes": 652254
+    },
+    {
+      "records": 5000,
+      "wall_seconds": [
+        0.2770639000009396,
+        0.24287840000033611,
+        0.21780199999921024
+      ],
+      "python_peak_bytes": [
+        2404741,
+        2409604,
+        2413191
+      ],
+      "median_seconds": 0.24287840000033611,
+      "median_peak_bytes": 2409604
+    }
+  ],
+  "profile_1000": "         176203 function calls (163203 primitive calls) in 0.098 seconds\n\n   Ordered by: cumulative time\n   List reduced from 85 to 16 due to restriction <16>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.102    0.102 benchmark.py:51(build)\n        1    0.001    0.001    0.102    0.102 comparison.py:49(build_index)\n     1001    0.003    0.000    0.101    0.000 comparison.py:24(documents)\n     1000    0.007    0.000    0.035    0.000 parsing.py:94(parse_submission)\n     1000    0.001    0.000    0.034    0.000 hashing.py:22(submission_hash)\n     1001    0.002    0.000    0.019    0.000 sources.py:69(records)\n     1000    0.001    0.000    0.019    0.000 dataclasses.py:1338(asdict)\n14000/1000    0.010    0.000    0.018    0.000 dataclasses.py:1362(_asdict_inner)\n     1000    0.001    0.000    0.016    0.000 sources.py:24(parse_line)\n     1000    0.001    0.000    0.014    0.000 hashing.py:18(stable_hash)\n     1000    0.001    0.000    0.014    0.000 parsing.py:163(decode_json)\n     1000    0.002    0.000    0.014    0.000 __init__.py:299(loads)\n     1136    0.002    0.000    0.011    0.000 __init__.py:183(dumps)\n     1000    0.001    0.000    0.010    0.000 hashing.py:8(canonical_json)\n     1000    0.002    0.000    0.010    0.000 decoder.py:340(decode)\n     9000    0.005    0.000    0.009    0.000 parsing.py:49(require_string)\n\n\n"
+}

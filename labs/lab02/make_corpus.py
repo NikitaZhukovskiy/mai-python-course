@@ -4,6 +4,7 @@ import itertools
 import json
 import re
 from pathlib import Path
+
 from school_lab.hashing import canonical_json
 
 DATA = Path(__file__).parent / "data"

@@ -1,5 +1,7 @@
-from collections.abc import Callable, Iterator, Set
+from collections.abc import Callable, Iterator
+from collections.abc import Set as AbstractSet
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 from school_lab.errors import SubmissionError
@@ -45,11 +47,12 @@ def documents(
 
 
 def build_index(
-    path: Path, config: Config, method: str
+    path: Path, config: Config, method: str, *, cache_size: int = 128
 ) -> tuple[dict[str, Document], list[dict]]:
     index: dict[str, Document] = {}
     errors = []
-    for row in documents(path, config, method):
+    extractor = lru_cache(maxsize=cache_size)(extract) if cache_size else extract
+    for row in documents(path, config, method, extractor):
         if isinstance(row, dict):
             errors.append(row)
         elif row.id in index and row.digest != index[row.id].digest:
@@ -63,7 +66,7 @@ def eligible(a: Document, b: Document) -> bool:
     return a.id != b.id and a.student != b.student and a.assignment == b.assignment
 
 
-def jaccard(a: Set[str], b: Set[str]) -> float | None:
+def jaccard(a: AbstractSet[str], b: AbstractSet[str]) -> float | None:
     common = len(a & b)
     union = len(a) + len(b) - common
     return common / union if union else None

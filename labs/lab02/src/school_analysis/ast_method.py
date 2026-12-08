@@ -84,10 +84,10 @@ def ast_features(tree: ast.Module, excluded: set[int]) -> Locations:
                 node.id = alias
     fn.name = "@function"
     result: Locations = {}
-    for node in nodes:
-        if isinstance(node, (ast.stmt, ast.expr)):
+    for subtree in nodes:
+        if isinstance(subtree, (ast.stmt, ast.expr)):
             result.setdefault(
-                ast.dump(node, include_attributes=False),
-                (node.lineno, node.end_lineno or node.lineno),
+                ast.dump(subtree, include_attributes=False),
+                (subtree.lineno, subtree.end_lineno or subtree.lineno),
             )
     return result
