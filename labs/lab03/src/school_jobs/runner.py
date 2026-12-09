@@ -48,6 +48,8 @@ class SlowAdapter:
     def __init__(
         self, delay: float = 0, mode: str = "ok", gate: asyncio.Event | None = None
     ) -> None:
+        if not math.isfinite(delay) or delay < 0:
+            raise JobError("invalid_delay")
         self.delay = delay
         self.mode = mode
         self.gate = gate

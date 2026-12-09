@@ -35,9 +35,12 @@ def submit(store: SQLiteStore, path: Path) -> list[dict]:
 
 
 async def batch(store: SQLiteStore, args: argparse.Namespace) -> list[dict]:
+    if not args.key.strip():
+        raise JobError("empty_key")
     adapter = SlowAdapter(args.delay, args.mode)
     rows = []
     async with Runner(store, args.limit, args.queue, args.timeout, adapter) as runner:
+        store.recover()
         for i, sid in enumerate(args.ids):
             key = args.key if len(args.ids) == 1 else f"{args.key}/{i}"
             try:
@@ -91,11 +94,10 @@ def main(argv: list[str] | None = None) -> int:
                     result = submit(store, args.path)
                 case "analyze" | "recover":
                     with owner(args.db):
-                        recovered = store.recover()
                         result = (
                             asyncio.run(batch(store, args))
                             if args.command == "analyze"
-                            else {"recovered": recovered}
+                            else {"recovered": store.recover()}
                         )
                 case "status":
                     result = (

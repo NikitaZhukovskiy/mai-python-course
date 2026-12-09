@@ -14,6 +14,7 @@ import pytest
 from school_lab.hashing import stable_hash
 from school_lab.parsing import parse_submission
 
+from school_jobs.cli import main
 from school_jobs.runner import Runner
 from school_jobs.sqlite_store import SQLiteStore, owner
 from school_jobs.store import JobError, MemoryStore
@@ -114,6 +115,20 @@ def test_independent_results(repo):
         assert repo.report(good.job_id)["analyzer_id"] == "token"
 
     asyncio.run(run())
+
+
+def test_invalid_batch_preserves_pending_history(tmp_path):
+    path = tmp_path / "history.db"
+    with closing(SQLiteStore(path)) as db:
+        db.submit(ITEM)
+        job, _ = db.reserve(SID, "length", DIGEST, "old")
+        for options in (
+            ["--key", " "],
+            ["--key", "x", "--delay", "nan"],
+            ["--key", "x", "--limit", "0"],
+        ):
+            assert main(["--db", str(path), "analyze", SID, SID, *options]) == 2
+            assert db.history() == [job]
 
 
 def test_cli_restart(tmp_path):
