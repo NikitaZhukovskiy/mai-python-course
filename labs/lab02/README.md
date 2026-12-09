@@ -57,3 +57,13 @@ $cfg | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 config-demo.json
 - [Исходники сдач](data/submissions.jsonl), [происхождение и разбиение](data/origins.json), [размеченные пары](data/pairs.jsonl)
 - [Метрики эксперимента](results/quality.json) и [попарные отчёты с координатами](results/pair_reports.jsonl)
 - [Журнал использования ИИ и доработок](AI_USAGE.md)
+
+## Как проверить влияние кэша
+
+Из папки `labs/lab02` после установки выполните команду в PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests/test_experiment.py::test_optimization_keeps_scores_and_evidence
+```
+
+Ожидается **2 passed**. Тест запускается отдельно для токенов и AST. Для каждой пары работ он сравнивает полные отчёты при включённом и отключённом кэше, включая номера исходных строк и причины отказа.
