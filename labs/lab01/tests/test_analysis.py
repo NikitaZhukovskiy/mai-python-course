@@ -45,6 +45,7 @@ def test_analyzer_contract(name, analysis, raw, context):
     ("code", "expected"),
     [
         ("\na\nb\n", [(2, 3)]),
+        ("x = 'a\u2028b'\r\na\r\nb\r\n", [(2, 3)]),
         ("a \nb", []),
         ("a\nb\na\nb", [(1, 2), (3, 4)]),
         ("x", []),

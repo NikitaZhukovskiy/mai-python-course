@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from .analyzers import physical_lines
 from .errors import AnalysisFailure
 from .hashing import stable_hash, submission_hash
 from .models import Submission
@@ -30,8 +31,8 @@ def validate_report(
     if not isinstance(report.findings, tuple):
         raise AnalysisFailure("Ожидается кортеж наблюдений")
     line_counts = {
-        "text": len(submission.text.splitlines()),
-        "code": len(submission.code.splitlines()),
+        "text": len(physical_lines(submission.text)),
+        "code": len(physical_lines(submission.code)),
     }
     for finding in report.findings:
         if not isinstance(finding, Finding) or finding.kind not in (

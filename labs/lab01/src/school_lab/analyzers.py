@@ -1,11 +1,18 @@
+from io import StringIO
+
 from .errors import AnalysisFailure
 from .models import Submission
 from .reports import AnalysisContext, AnalysisReport, Evidence, Finding, make_report
 
 
+def physical_lines(text: str) -> list[str]:
+    """Keep Unicode separators inside Python literals on their physical line."""
+    return [line.removesuffix("\n") for line in StringIO(text, newline=None)]
+
+
 def nonempty_line_numbers(text: str) -> tuple[int, ...]:
     return tuple(
-        number for number, line in enumerate(text.splitlines(), 1) if line.strip()
+        number for number, line in enumerate(physical_lines(text), 1) if line.strip()
     )
 
 
@@ -35,8 +42,8 @@ class LengthAnalyzer:
 def template_ranges(source_code: str, template: str) -> tuple[tuple[int, int], ...]:
     if not template.strip():
         return ()
-    source_lines = source_code.splitlines()
-    template_lines = template.splitlines()
+    source_lines = physical_lines(source_code)
+    template_lines = physical_lines(template)
     width = len(template_lines)
     return tuple(
         (index + 1, index + width)
