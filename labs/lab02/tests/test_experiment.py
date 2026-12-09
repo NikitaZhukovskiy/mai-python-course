@@ -110,3 +110,11 @@ def test_lab1_partial_import_and_conflict(tmp_path):
     index, errors = build_index(path, CONFIG, "token")
     assert list(index) == [raw["submission_id"], "another"]
     assert [e["code"] for e in errors] == ["invalid_json", "conflict"]
+    assert [e["line"] for e in errors] == [1, 3]
+
+
+def test_window_exceeding_platform_limit(tmp_path):
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps({"version": "1", "n": 10**100, "templates": {}}))
+    with pytest.raises(ValueError, match="размер окна"):
+        Config.load(path)

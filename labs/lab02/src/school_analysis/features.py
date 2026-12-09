@@ -1,6 +1,7 @@
 import ast
 import io
 import json
+import sys
 import tokenize
 from collections import deque
 from collections.abc import Mapping
@@ -27,8 +28,10 @@ class Config:
             raise ValueError("Ожидаются version, n и templates")
         if not isinstance(data["version"], str) or not data["version"].strip():
             raise ValueError("Укажите строковую версию конфигурации")
-        if type(data["n"]) is not int or data["n"] < 1:
-            raise ValueError("n должно быть целым положительным числом")
+        if type(data["n"]) is not int or not 1 <= data["n"] <= sys.maxsize:
+            raise ValueError(
+                f"Допустимый размер окна n — целое число от 1 до {sys.maxsize}"
+            )
         if not isinstance(data["templates"], dict) or not all(
             isinstance(items, list)
             and all(isinstance(s, str) and s.strip() for s in items)

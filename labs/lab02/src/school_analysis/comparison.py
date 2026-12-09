@@ -52,11 +52,11 @@ def build_index(
     index: dict[str, Document] = {}
     errors = []
     extractor = lru_cache(maxsize=cache_size)(extract) if cache_size else extract
-    for row in documents(path, config, method, extractor):
+    for line, row in enumerate(documents(path, config, method, extractor), 1):
         if isinstance(row, dict):
             errors.append(row)
         elif row.id in index and row.digest != index[row.id].digest:
-            errors.append({"code": "conflict", "submission_id": row.id})
+            errors.append({"line": line, "code": "conflict", "submission_id": row.id})
         else:
             index[row.id] = row
     return index, errors

@@ -21,7 +21,7 @@
    $report.result.evidence | Format-List
    ```
 
-   Ожидается **12 passed**. Для пары `guard-base` и `guard-rename` значения будут **score = 1** и **review_required = True**. Поля `left_lines` и `right_lines` указывают первую и последнюю строки совпавшего фрагмента. Если в команде сравнения заменить `ast` на `token`, оценка станет примерно **0,111**.
+   Ожидается **13 passed**. Для пары `guard-base` и `guard-rename` значения будут **score = 1** и **review_required = True**. Поля `left_lines` и `right_lines` указывают первую и последнюю строки совпавшего фрагмента. Если в команде сравнения заменить `ast` на `token`, оценка станет примерно **0,111**.
 
 ## Что ещё можно проверить
 
