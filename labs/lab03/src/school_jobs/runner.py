@@ -4,6 +4,7 @@ import math
 import sys
 from collections.abc import Awaitable, Callable
 from dataclasses import asdict
+from typing import Self
 
 from school_lab.hashing import stable_hash
 from school_lab.models import Submission
@@ -94,6 +95,14 @@ class Runner:
         self.adapter = adapter
         self.tasks: dict[str, asyncio.Task[None]] = {}
         self.closed = False
+        self.failure: BaseException | None = None
+
+    def _finished(self, task: asyncio.Task[None]) -> None:
+        self.tasks.pop(task.get_name(), None)
+        if not task.cancelled():
+            error = task.exception()
+            if error is not None:
+                self.failure = error
 
     def enqueue(
         self,
@@ -109,9 +118,9 @@ class Runner:
         full = sum(not task.done() for task in self.tasks.values()) >= self.capacity
         job, new = self.store.reserve(sid, name, digest, key, full)
         if new:
-            task = loop.create_task(self._run(job, template))
+            task = loop.create_task(self._run(job, template), name=job.job_id)
             self.tasks[job.job_id] = task
-            task.add_done_callback(lambda _: self.tasks.pop(job.job_id, None))
+            task.add_done_callback(self._finished)
         return job
 
     def cancel(self, jid: str) -> bool:
@@ -126,6 +135,8 @@ class Runner:
         jid = job.job_id
         async with self.slots:
             self.store.change(jid, "running")
+            if self.store.job(jid).status == "cancelled":
+                return
             try:
                 async with asyncio.timeout(self.timeout):
                     report = await self.adapter(
@@ -137,7 +148,7 @@ class Runner:
                 raise
             except TimeoutError:
                 self.store.change(jid, "timed_out", "timeout")
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001 - isolate adapter failures per job
                 self.store.change(
                     jid,
                     "failed",
@@ -146,14 +157,12 @@ class Runner:
 
     async def wait(self) -> None:
         while self.tasks:
-            results = await asyncio.gather(
-                *list(self.tasks.values()), return_exceptions=True
-            )
-            for result in results:
-                if isinstance(result, Exception):
-                    raise result
+            await asyncio.wait(list(self.tasks.values()))
+        if self.failure:
+            error, self.failure = self.failure, None
+            raise error
 
-    async def __aenter__(self) -> "Runner":
+    async def __aenter__(self) -> Self:
         return self
 
     async def __aexit__(self, *args: object) -> None:

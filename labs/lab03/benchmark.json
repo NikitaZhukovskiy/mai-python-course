@@ -1,0 +1,50 @@
+{
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "workers": 3,
+  "records": 44,
+  "delay_seconds": 0.02,
+  "cpu_rounds": 200,
+  "runs": {
+    "delayed_sequential": {
+      "seconds": [
+        0.8934039000014309,
+        0.8935137000007671,
+        0.900361600000906
+      ],
+      "median_seconds": 0.8935137000007671,
+      "jobs_per_second": 49.243788875270994,
+      "errors": 0
+    },
+    "delayed_ThreadPoolExecutor": {
+      "seconds": [
+        0.3067955000005895,
+        0.30508090000148513,
+        0.30670739999914076
+      ],
+      "median_seconds": 0.30670739999914076,
+      "jobs_per_second": 143.45920574503018,
+      "errors": 0
+    },
+    "cpu_sequential": {
+      "seconds": [
+        1.324650800001109,
+        1.4093464999969,
+        1.370532999997522
+      ],
+      "median_seconds": 1.370532999997522,
+      "jobs_per_second": 32.104298108895996,
+      "errors": 0
+    },
+    "cpu_ProcessPoolExecutor": {
+      "seconds": [
+        0.6909734999971988,
+        0.6956183000002056,
+        0.6745780999990529
+      ],
+      "median_seconds": 0.6909734999971988,
+      "jobs_per_second": 63.67827420324857,
+      "errors": 0
+    }
+  }
+}

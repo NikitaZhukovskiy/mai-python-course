@@ -7,3 +7,6 @@ __pycache__/
 .mypy_cache/
 build/
 dist/
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.lock
