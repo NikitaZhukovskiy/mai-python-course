@@ -6,12 +6,9 @@ OpenAI Codex адаптировал примеры лекции для уста�
 
 - **Проверка данных.** В [parsing.py](src/school_lab/parsing.py) функция `decode_json` отклоняет повторяющиеся ключи, а `parse_submission` проверяет типы, часовой пояс и поля AI-декларации. Исходный текст и код сохраняются вместе с пробелами и переводами строк.
 - **Повторная сдача.** В [acceptance.py](src/school_lab/acceptance.py) Codex упростил метод `SubmissionService.accept`. Для нового ID он сохраняет работу, а для занятого сравнивает [хеши SHA-256](src/school_lab/hashing.py). Совпадение возвращает прежнюю версию, конфликт оставляет её доступной.
-- **Загрузка файла.** В [sources.py](src/school_lab/sources.py) контекстный менеджер закрывает файл при раннем выходе. В [importer.py](src/school_lab/importer.py) функция `import_source` записывает номер ошибочной строки и продолжает обработку.
-- **Расширение анализа.** В [services.py](src/school_lab/services.py) реестр выбирает фабрику по имени. [Плагин деклараций](plugins/declaration/declaration_plugin.py) подключается через запись в [pyproject.toml](plugins/declaration/pyproject.toml) и отмечает случаи, когда студенту нужно подтвердить проверку результата.
-- Codex запустил `python -m pytest -q`. Прошли 62 теста. В [test_full_corpus](tests/test_analysis.py) проверены 12 принятых работ, 12 повторов и 24 отчёта. В [test_mixed_import](tests/test_sources.py) проверено продолжение импорта после ошибок.
-
-- В [анализаторах](src/school_lab/analyzers.py) и [проверке отчёта](src/school_lab/validation.py) теперь используется единая нумерация физических строк. Тест с U+2028 внутри литерала и переводами CRLF проверяет координаты шаблона.
 
 ## Самостоятельная работа студента
-
-- Проверил приложение вручную и подтвердил отсутствие замечаний к работоспособности.
+- В [анализаторах](src/school_lab/analyzers.py) и [проверке отчёта](src/school_lab/validation.py) теперь используется единая нумерация физических строк. Тест с U+2028 внутри литерала и переводами CRLF проверяет координаты шаблона.
+- **Загрузка файла.** В [sources.py](src/school_lab/sources.py) контекстный менеджер закрывает файл при раннем выходе. В [importer.py](src/school_lab/importer.py) функция `import_source` записывает номер ошибочной строки и продолжает обработку.
+- **Расширение анализа.** В [services.py](src/school_lab/services.py) реестр выбирает фабрику по имени. [Плагин деклараций](plugins/declaration/declaration_plugin.py) подключается через запись в [pyproject.toml](plugins/declaration/pyproject.toml) и отмечает случаи, когда студенту нужно подтвердить проверку результата.
+- запустил `python -m pytest -q`. Прошли 62 теста. В [test_full_corpus](tests/test_analysis.py) проверены 12 принятых работ, 12 повторов и 24 отчёта. В [test_mixed_import](tests/test_sources.py) проверено продолжение импорта после ошибок.
